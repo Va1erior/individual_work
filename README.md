@@ -738,4 +738,4 @@ ORDER BY id;
 
 Репозиторий проекта на GitHub: [Va1erior/individual_work](https://github.com/Va1erior/individual_work). Для сдачи эту ссылку необходимо прикрепить в Moodle.
 
-Основной отчёт предоставлен в README. Требования A4, Times New Roman 12 pt и интервала 1,5 относятся к отдельному Word/PDF-отчёту. Существующие файлы Word/PDF в `docs/` не обновлялись при подготовке этой версии README и содержат прежние незаполненные места.
+Основной отчёт предоставлен в README. Требования A4, Times New Roman 12 pt и интервала 1,5 относятся к отдельному Word/PDF-отчёту и не применяются к Markdown.

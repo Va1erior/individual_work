@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<main class="account-page">
+  <section class="account-card">
+    <h1>Личный кабинет</h1>
+    <dl class="account-profile">
+      <dt>Имя</dt><dd>{{ user.name }}</dd><dt>Email</dt><dd>{{ user.email }}</dd>
+      <dt>Роль</dt><dd>{{ user.role == 'admin' ? 'Администратор' : 'Пользователь' }}</dd>
+    </dl>
+    {% if user.role == 'admin' %}
+      <a class="btn btn-red" href="admin.php?view=twig">Открыть панель управления</a>
+    {% else %}
+      <a class="btn btn-red" href="records.php?view=twig">Перейти в каталог</a>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

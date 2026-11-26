@@ -1,0 +1,8 @@
+/vendor/
+/.runtime/
+/config.local.php
+/.idea/
+/.vscode/
+*.log
+.~lock.*#
+~$*

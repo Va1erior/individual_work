@@ -1,0 +1,10 @@
+{
+  "name": "student/autodrive",
+  "description": "AutoDrive catalogue, accounts and inventory management",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo_pgsql": "*",
+    "twig/twig": "^3.15"
+  }
+}

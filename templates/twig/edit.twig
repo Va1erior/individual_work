@@ -1,0 +1,9 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<main class="catalog-page">
+  <div class="catalog-title"><p><a href="admin.php?view=twig">← Панель управления</a></p>
+    <h1>{{ isEdit ? 'Редактирование запчасти' : 'Новая запчасть' }}</h1>
+  </div>
+  {% include 'form.twig' %}
+</main>
+{% endblock %}

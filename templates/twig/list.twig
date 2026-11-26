@@ -1,0 +1,38 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<main class="catalog-page">
+  <div class="catalog-title">
+    <h1>{{ adminPage ? 'Панель управления' : 'Каталог запчастей' }}</h1>
+    {% if adminPage %}<div class="admin-actions">
+      <a class="btn btn-red" href="create.php?view=twig">Добавить запчасть</a>
+      <a class="btn btn-outline" href="auth.php?mode=admin&amp;view=twig">Создать администратора</a>
+    </div>{% endif %}
+  </div>
+  <form class="filter-bar" method="GET" action="{{ catalogPage }}">
+    <input type="hidden" name="view" value="twig">
+    <input name="q" maxlength="100" aria-label="Название или бренд" value="{{ filters.q }}" placeholder="Поиск по названию / бренду">
+    <input name="car_model" maxlength="100" aria-label="Марка и модель автомобиля" value="{{ filters.car_model }}" placeholder="Марка автомобиля">
+    <input type="number" name="year" aria-label="Год выпуска" min="1950" max="{{ currentYear + 1 }}" value="{{ filters.year }}" placeholder="Год">
+    <select name="category" aria-label="Категория"><option value="">Все категории</option>
+      {% for category in categories %}<option value="{{ category.code }}" {{ filters.category == category.code ? 'selected' : '' }}>{{ category.name }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-red" type="submit">Найти</button><a class="btn btn-outline" href="{{ catalogPage }}?view=twig">Сбросить</a>
+  </form>
+  {% if errors is not empty %}<ul class="form-errors" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% else %}
+  <div class="catalog-toolbar"><strong>НАЙДЕНО ПОЗИЦИЙ: {{ parts|length }}</strong><div class="sort-links">
+  {% for key, label in {'name':'Название','price':'Цена','category':'Категория','created_at':'Дата'} %}
+    {% set nextOrder = filters.sort == key and filters.order == 'asc' ? 'desc' : 'asc' %}
+    <a href="{{ catalogPage }}?view=twig&amp;sort={{ key }}&amp;order={{ nextOrder }}&amp;q={{ filters.q|url_encode }}&amp;car_model={{ filters.car_model|url_encode }}&amp;category={{ filters.category|url_encode }}&amp;year={{ filters.year|url_encode }}">{{ label }}</a>
+  {% endfor %}
+  </div></div>
+  {% if parts is not empty %}
+  <div class="table-wrap"><table class="parts-table"><thead><tr><th>Запчасть</th><th>Производитель</th><th>Категория</th><th>Автомобиль</th><th>Год</th><th>Цена</th><th>Кол-во</th><th>Состояние</th><th>Дата производства</th>{% if adminPage %}<th>Действия</th>{% endif %}</tr></thead><tbody>
+  {% for item in parts %}<tr>
+    <td><strong>{{ item.name }}</strong><small class="table-description">{{ item.description }}</small></td><td>{{ item.brand }}</td><td>{{ item.category_name }}</td><td>{{ item.car_model }}</td><td>{{ item.year }}</td><td class="price-cell">{{ item.price|currency }}</td><td>{{ item.quantity }}</td><td>{{ item.condition == 'New' ? 'Новая' : 'Б/у' }}</td><td>{{ item.production_date }}</td>
+    {% if adminPage %}<td class="row-actions"><a class="edit-link" href="edit.php?view=twig&amp;id={{ item.id }}">Редактировать</a><form action="delete.php" method="POST"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="view" value="twig"><input type="hidden" name="id" value="{{ item.id }}"><button class="delete-button" type="submit" onclick="return confirm('Удалить эту запчасть?')">Удалить</button></form></td>{% endif %}
+  </tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-products catalog-empty"><span>⚙</span><h2>Запчасти не найдены</h2><p>Измените параметры поиска.</p></div>{% endif %}
+  {% endif %}
+</main>
+{% endblock %}

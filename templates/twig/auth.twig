@@ -1,0 +1,22 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<main class="account-page">
+  <section class="account-card">
+    <h1>{{ title }}</h1>
+    {% if errors is not empty %}
+      <ul class="form-errors" role="alert">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    {% endif %}
+    <form class="account-form" method="post" action="{{ formAction }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if mode != 'login' %}<label>Имя<input name="name" autocomplete="name" minlength="2" maxlength="80" required value="{{ name }}"></label>{% endif %}
+      <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required value="{{ email }}"></label>
+      <label>Пароль<input name="password" type="password" autocomplete="{{ mode == 'login' ? 'current-password' : 'new-password' }}" required minlength="8" maxlength="72"></label>
+      {% if mode != 'login' %}<small>Минимум 8 символов, максимум 72 байта.</small>{% endif %}
+      <button class="btn btn-red" type="submit">{{ mode == 'login' ? 'Войти' : 'Создать аккаунт' }}</button>
+    </form>
+    {% if mode == 'login' %}<p><a href="auth.php?mode=register&amp;view=twig">Создать аккаунт</a></p>
+    {% elseif mode == 'register' %}<p><a href="auth.php?view=twig">У меня уже есть аккаунт</a></p>
+    {% else %}<p><a href="admin.php?view=twig">Вернуться в панель управления</a></p>{% endif %}
+  </section>
+</main>
+{% endblock %}
